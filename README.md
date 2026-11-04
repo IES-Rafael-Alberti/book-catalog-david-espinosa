@@ -113,3 +113,6 @@ El esqueleto inicial expone en `BookController` la ruta base `/books` produciend
 - `POST /books`: sin argumentos, devuelve `"POST /books"` (`200 OK`).
 - `PUT /books/{id}`: recibe `@PathVariable("id") Long id`, devuelve `"PUT /books/" + id` (`200 OK`).
 - `DELETE /books/{id}`: recibe `@PathVariable("id") Long id`, devuelve `"DELETE /books/" + id` (`200 OK`).
+
+### Entrega 2: JSON
+Se introduce el modelo en memoria `Book` y los DTOs (`BookRequestDTO` de entrada y `BookResponseDTO` de salida con `id` autogenerado mediante `AtomicLong`). `BookController` almacena los libros en una colección en memoria y expone el CRUD completo en formato `application/json` devolviendo `200 OK`.
