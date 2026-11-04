@@ -103,3 +103,13 @@ alternativas por cada etapa ni se piden capturas como evidencia principal.
 La **sesión 5 de Battleship** enseña el advice que se aplica a la **entrega 6 de
 Book Catalog**. No confundir los dos números. Al acabar, cada integrante debe
 poder ejecutar y defender su slice, sus pruebas y su contribución en Git.
+
+## Documentación de Entregas
+
+### Entrega 1: Echo text
+El esqueleto inicial expone en `BookController` la ruta base `/books` produciendo `text/plain` con cinco operaciones:
+- `GET /books`: sin argumentos, devuelve `"GET /books"` (`200 OK`).
+- `GET /books/{id}`: recibe `@PathVariable("id") Long id`, devuelve `"GET /books/" + id` (`200 OK`).
+- `POST /books`: sin argumentos, devuelve `"POST /books"` (`200 OK`).
+- `PUT /books/{id}`: recibe `@PathVariable("id") Long id`, devuelve `"PUT /books/" + id` (`200 OK`).
+- `DELETE /books/{id}`: recibe `@PathVariable("id") Long id`, devuelve `"DELETE /books/" + id` (`200 OK`).
