@@ -116,3 +116,9 @@ El esqueleto inicial expone en `BookController` la ruta base `/books` produciend
 
 ### Entrega 2: JSON
 Se introduce el modelo en memoria `Book` y los DTOs (`BookRequestDTO` de entrada y `BookResponseDTO` de salida con `id` autogenerado mediante `AtomicLong`). `BookController` almacena los libros en una colección en memoria y expone el CRUD completo en formato `application/json` devolviendo `200 OK`.
+
+### Entrega 3: ResponseEntity
+Se envuelven las respuestas de `BookController` en `ResponseEntity`:
+- `POST /books`: devuelve `201 Created`, cabecera `Location: /books/{id}` construida con `URI.create("/books/" + id)` y el `BookResponseDTO` creado en el cuerpo.
+- `DELETE /books/{id}`: devuelve `204 No Content` sin cuerpo (`ResponseEntity.noContent().build()`).
+- `GET` y `PUT`: mantienen `200 OK` mediante `ResponseEntity.ok(...)`.
