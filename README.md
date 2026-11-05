@@ -122,3 +122,12 @@ Se envuelven las respuestas de `BookController` en `ResponseEntity`:
 - `POST /books`: devuelve `201 Created`, cabecera `Location: /books/{id}` construida con `URI.create("/books/" + id)` y el `BookResponseDTO` creado en el cuerpo.
 - `DELETE /books/{id}`: devuelve `204 No Content` sin cuerpo (`ResponseEntity.noContent().build()`).
 - `GET` y `PUT`: mantienen `200 OK` mediante `ResponseEntity.ok(...)`.
+
+### Entrega 4: Servicio
+Se extrae la lógica de negocio y el almacenamiento en memoria desde `BookController` hacia una nueva clase `BookService` anotada con `@Service`. El controlador pasa a ser "delgado" e inyecta el servicio por constructor; el servicio no gestiona tipos HTTP (`ResponseEntity`).
+
+### Entrega 5: Excepciones
+Se definen las excepciones de dominio `BookNotFoundException` e `InvalidBookException` (heredadas de `RuntimeException`). Son lanzadas desde el `BookService` ante recursos no encontrados o peticiones inválidas, y gestionadas inicialmente de forma local.
+
+### Entrega 6: Advice global
+Se implementa `GlobalExceptionHandler` con `@RestControllerAdvice` para capturar de forma centralizada las excepciones del catálogo y devolver una respuesta de error JSON uniforme con los campos `error`, `message` y `timestamp`. Se configuran las validaciones con Bean Validation (`@NotBlank`, `@Min(0)`) en `BookRequestDTO`, se activa `@Valid` en las entradas del controlador y se retiran los handlers locales.
