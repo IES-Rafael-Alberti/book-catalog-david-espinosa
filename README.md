@@ -131,3 +131,59 @@ Se definen las excepciones de dominio `BookNotFoundException` e `InvalidBookExce
 
 ### Entrega 6: Advice global
 Se implementa `GlobalExceptionHandler` con `@RestControllerAdvice` para capturar de forma centralizada las excepciones del catálogo y devolver una respuesta de error JSON uniforme con los campos `error`, `message` y `timestamp`. Se configuran las validaciones con Bean Validation (`@NotBlank`, `@Min(0)`) en `BookRequestDTO`, se activa `@Valid` en las entradas del controlador y se retiran los handlers locales.
+
+## 6. Contrato de la API REST y manejo global de errores
+
+| Operación | Éxito | Error |
+|---|---|---|
+| `GET /books` | `200`, array JSON | — |
+| `GET /books/{id}` | `200`, DTO | `404 NOT_FOUND` |
+| `POST /books` | `201`, DTO y `Location` | `400 BAD_REQUEST` o `VALIDATION_ERROR` |
+| `PUT /books/{id}` | `200`, DTO actualizado | `400` o `404` |
+| `DELETE /books/{id}` | `204`, sin cuerpo | `404 NOT_FOUND` |
+
+### Ejemplo de petición JSON (`POST /books`)
+```json
+{
+  "isbn": "978-0132350884",
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "year": 2008
+}
+```
+
+### Ejemplo de respuesta (`201 Created`)
+Cabecera: `Location: /books/1`
+```json
+{
+  "id": 1,
+  "isbn": "978-0132350884",
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "year": 2008
+}
+```
+
+### Ejemplo de error uniforme (`404` / `400`)
+```json
+{
+  "error": "NOT_FOUND",
+  "message": "Book with id 999 not found",
+  "timestamp": "2026-11-05T10:15:30.123Z"
+}
+```
+
+### Explicación del advice global
+En lugar de duplicar métodos `@ExceptionHandler` dentro de cada controlador, `GlobalExceptionHandler` está anotado con `@RestControllerAdvice` para interceptar de forma centralizada las excepciones lanzadas desde `BookController` y `BookService`:
+- `BookNotFoundException` → `404 NOT_FOUND`
+- `InvalidBookException` → `400 BAD_REQUEST`
+- `MethodArgumentNotValidException` (fallos de `@Valid` en `BookRequestDTO`) → `400 VALIDATION_ERROR`
+- `HttpMessageNotReadableException` (JSON malformado) → `400 BAD_REQUEST`
+- `Exception` (errores inesperados) → `500 INTERNAL_ERROR` con mensaje genérico `"Unexpected error"` sin exponer detalles internos.
+
+Todas ellas devuelven un cuerpo JSON uniforme (`error`, `message`, `timestamp`).
+
+## 7. Contribución de cada integrante
+- **David Muñoz Valdés (`David-dev03`):** Entregas 1, 2 y 3 (eco inicial, modelo `Book`, DTOs de entrada/salida, almacenamiento en memoria y semántica HTTP con `ResponseEntity`).
+- **Alejandro Espinosa (`aespinosal-glitch`):** Entregas 4 y 5 (extracción de la lógica a `BookService`, excepciones de dominio `BookNotFoundException` / `InvalidBookException` y tests unitarios del servicio).
+- **Gabriel Romero Sánchez (`Gariston` / `lagartijaquejica`):** Entrega 6 (`GlobalExceptionHandler` con `@RestControllerAdvice`, validaciones `@Valid` en `BookRequestDTO`, pruebas MockMvc de errores e integración CRUD real y documentación final).

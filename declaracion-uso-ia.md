@@ -1,8 +1,12 @@
 # Declaración de uso de Inteligencia Artificial
 
 - **Herramienta utilizada:** Gemini (Google).
-- **Fines de uso:**
-  - Resolución de incidencias de entorno de compilación (compatibilidad de Java 25 y variables de entorno en Windows).
-  - Consulta de sintaxis para aserciones de MockMvc (`jsonPath`, `header`) y validadores de Bean Validation (`jakarta.validation`).
-  - Redacción y maquetación de la documentación técnica y tablas de endpoints en formato Markdown.
-- **Verificación humana:** Cada fragmento de código y configuración fue analizado, adaptado a la arquitectura en memoria sin persistencia JPA y validado ejecutando localmente la suite de pruebas completa con Maven Wrapper (`./mvnw test` / `mvnw.cmd test`) hasta obtener `BUILD SUCCESS`.
+- **Alcance (Gabriel Romero Sánchez — Entrega 6, pruebas y documentación):**
+  - `BookRequestDTO.java`: consulta y verificación de anotaciones de Bean Validation (`@NotBlank`, `@Min`).
+  - `BookController.java`: activación de `@Valid` en `create` y `update` y retirada de handlers locales.
+  - `ErrorResponseDTO.java` / `GlobalExceptionHandler.java`: estructura del cuerpo de error uniforme (`error`, `message`, `timestamp`) y mapeo con `@RestControllerAdvice`.
+  - `BookGlobalErrorMockMvcTest.java` y `BookCatalogHttpIntegrationTest.java`: sintaxis de aserciones MockMvc (`jsonPath`, `header`, `Location`) y prueba de ciclo CRUD completo.
+  - `README.md`, `aprendizaje.md` y `equipo.md`: redacción, tabla de endpoints y maquetación en Markdown.
+  - Resolución de incidencias de entorno de compilación (`JAVA_HOME` con Java 25 en Windows).
+- **Verificación:**
+  - Ejecución completa de la suite con `.\mvnw.cmd test` hasta obtener `BUILD SUCCESS` y revisión de `git diff --check` y `git status`.
